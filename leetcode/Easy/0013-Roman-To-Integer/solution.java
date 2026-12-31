@@ -6,27 +6,30 @@
 class Solution {
     public int romanToInt(String s) {
 
-        int[] values = new int[128];
-
-        values['I'] = 1;
-        values['V'] = 5;
-        values['X'] = 10;
-        values['L'] = 50;
-        values['C'] = 100;
-        values['D'] = 500;
-        values['M'] = 1000;
-
         int result = 0;
+        int prev = 0;
 
-        for (int i = 0; i < s.length(); i++) {
+        for (int i = s.length() - 1; i >= 0; i--) {
 
-            int current = values[s.charAt(i)];
+            int curr = 0;
 
-            if (i + 1 < s.length() && current < values[s.charAt(i + 1)]) {
-                result -= current;
-            } else {
-                result += current;
+            switch (s.charAt(i)) {
+                case 'I': curr = 1; break;
+                case 'V': curr = 5; break;
+                case 'X': curr = 10; break;
+                case 'L': curr = 50; break;
+                case 'C': curr = 100; break;
+                case 'D': curr = 500; break;
+                case 'M': curr = 1000; break;
             }
+
+            if (curr < prev) {
+                result -= curr;
+            } else {
+                result += curr;
+            }
+
+            prev = curr;
         }
 
         return result;
